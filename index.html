@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman' serif;
+}
+
+body{
+    background:#f3f4f6;
+    transition:.3s;
+}
+
+.container{
+    width:800px;
+    margin:40px auto;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+#themeBtn{
+    width:65px;
+    height:45px;
+    font-size:20px;
+    cursor: pointer;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+}
+
+input,
+textarea{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+
+.task{
+    background:white;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.task h2{
+    margin-bottom:10px;
+}
+
+.task p{
+    margin:8px 0;
+}
+
+.task button{
+    margin-top:15px;
+    background:#ef4444;
+}
+
+.dark{
+    background:#1f2937;
+    color:white;
+}
+
+.dark form,
+.dark .task{
+    background:#374151;
+}
+
+.dark input,
+.dark textarea{
+    background:#4b5563;
+    color:white;
+    border:none;
+}
+
+</style>
+<body>
+<div class="container">
+    <div class="top">
+        <h1>Task List</h1>
+        <button id="themeBtn">Dark</button>
+    </div>
+    <form id="taskForm">
+        <input
+            type="text"
+            name="title"
+            placeholder="Task name">
+        <textarea
+            name="description"
+            placeholder="Description"></textarea>
+        <input
+            type="date"
+            name="deadline">
+        <button>Append</button>
+    </form>
+    <div id="tasks"></div>
+</div>
+<script src="index.js"></script>
+</body>
+</html>
